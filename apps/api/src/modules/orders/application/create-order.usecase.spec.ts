@@ -1164,7 +1164,7 @@ describe("CreateOrderUseCase", () => {
         deliveryDetails: {},
         status: "ACTIVE",
         paymentStatus: "PENDING_PAYMENT",
-        expiresAt: new Date("2026-12-03T00:00:00.000Z"),
+        expiresAt: new Date("2099-12-03T00:00:00.000Z"),
         items: [
           {
             productId: "product-1",
@@ -1205,7 +1205,7 @@ describe("CreateOrderUseCase", () => {
         deliveryDetails: {},
         status: "ACTIVE",
         paymentStatus: "PENDING_PAYMENT",
-        expiresAt: new Date("2026-12-03T00:00:00.000Z"),
+        expiresAt: new Date("2099-12-03T00:00:00.000Z"),
         items: [
           {
             productId: "product-1",
@@ -1254,7 +1254,7 @@ describe("CreateOrderUseCase", () => {
           deliveryDetails: {},
           status: "ACTIVE",
           paymentStatus: "PENDING_PAYMENT",
-          expiresAt: new Date("2026-12-03T00:00:00.000Z"),
+          expiresAt: new Date("2099-12-03T00:00:00.000Z"),
           items: [{ productId: "product-1", variantId: null, quantity: 2 }],
           payments: [],
         };
@@ -1297,7 +1297,7 @@ describe("CreateOrderUseCase", () => {
         deliveryDetails: {},
         status: "CANCELLED",
         paymentStatus: "CANCELLED",
-        expiresAt: new Date("2026-12-03T00:00:00.000Z"),
+        expiresAt: new Date("2099-12-03T00:00:00.000Z"),
         items: [{ productId: "product-1", variantId: null, quantity: 2 }],
         payments: [],
       };
@@ -1333,7 +1333,7 @@ describe("CreateOrderUseCase", () => {
         deliveryDetails: {},
         status: "CANCELLED",
         paymentStatus: "CANCELLED",
-        expiresAt: new Date("2026-12-03T00:00:00.000Z"),
+        expiresAt: new Date("2099-12-03T00:00:00.000Z"),
         items: [{ productId: "product-1", variantId: null, quantity: 2 }],
         payments: [],
       };

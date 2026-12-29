@@ -15,7 +15,7 @@ import {
 const pickupDto: CreateOrderDto = {
   deliveryMethodType: "PICKUP",
   pickupPointId: "pickup-1",
-  pickupDate: "2026-12-01",
+  pickupDate: "2099-12-01",
   paymentMethod: "YAPE",
   paymentType: "FULL",
   customerPhone: "+51988888888",
@@ -64,7 +64,7 @@ function orderFor(
       : { pickupPointLabel: "Main point" },
     status: "ACTIVE" as const,
     paymentStatus: "PENDING_PAYMENT" as const,
-    expiresAt: new Date("2026-12-03T00:00:00.000Z"),
+    expiresAt: new Date("2099-12-03T00:00:00.000Z"),
     items: dto.items.map((item) => ({
       productId: item.productId,
       variantId: item.variantId ?? null,
@@ -79,7 +79,7 @@ describe("resolveReplay payload comparison", () => {
     const dtoFixture = {
       deliveryMethodType: "PICKUP",
       pickupPointId: "pickup-1",
-      pickupDate: "2026-12-01",
+      pickupDate: "2099-12-01",
       paymentMethod: "YAPE",
       paymentType: "FULL",
       customerPhone: "+51988888888",
@@ -114,7 +114,7 @@ describe("resolveReplay payload comparison", () => {
     ["paymentType", { paymentType: "PARTIAL" }],
     ["deliveryMethodType", { deliveryMethodType: "COURIER" }],
     ["pickupPointId", { pickupPointId: "pickup-2" }],
-    ["pickupDate", { pickupDate: "2026-12-02" }],
+    ["pickupDate", { pickupDate: "2099-12-02" }],
     ["courierName", { courierName: "Olva" }],
     ["courierModality", { courierModality: "HOME" }],
     [
@@ -171,11 +171,11 @@ describe("resolveReplay payload comparison", () => {
 
   it("normalizes the stored UTC pickup date to the submitted date", () => {
     const order = orderFor(pickupDto, {
-      pickupDate: new Date("2026-12-01T00:00:00.000Z"),
+      pickupDate: new Date("2099-12-01T00:00:00.000Z"),
     });
     expect(resolveReplay(order, pickupDto)).toBe(order);
     expect(() =>
-      resolveReplay(order, { ...pickupDto, pickupDate: "2026-12-02" }),
+      resolveReplay(order, { ...pickupDto, pickupDate: "2099-12-02" }),
     ).toThrow(ConflictException);
   });
 
@@ -219,7 +219,7 @@ describe("resolveReplay payload comparison", () => {
 });
 
 describe("resolveReplay expiry rules", () => {
-  const expiry = new Date("2026-12-03T00:00:00.000Z");
+  const expiry = new Date("2099-12-03T00:00:00.000Z");
 
   it.each([
     ["PENDING_PAYMENT", -1, "replay"],
@@ -247,7 +247,7 @@ describe("resolveReplay expiry rules", () => {
   );
 
   it("returns 410 for either cancelled status even with a future expiry", () => {
-    const now = new Date("2026-12-01T00:00:00.000Z");
+    const now = new Date("2099-12-01T00:00:00.000Z");
     expect(() =>
       resolveReplay(
         orderFor(pickupDto, { status: "CANCELLED" }),
