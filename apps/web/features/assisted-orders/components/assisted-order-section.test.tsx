@@ -72,7 +72,7 @@ const base = {
   retainedAmount: null,
   releasedAmount: null,
   releasedResolution: null,
-  expiresAt: "2026-12-01T00:00:00.000Z",
+  expiresAt: "2099-12-01T00:00:00.000Z",
   createdAt: "2026-10-01T00:00:00.000Z",
   items: [],
   payments: [],
