@@ -803,16 +803,16 @@ export default async () => {
               id: { required: true, type: () => String },
               orderNumber: { required: true, type: () => String },
               createdAt: { required: true, type: () => String },
-              status: { required: true, enum: ['CANCELLED', 'ACTIVE'] },
+              status: { required: true, enum: ['ACTIVE', 'CANCELLED'] },
               paymentStatus: {
                 required: true,
                 enum: [
+                  'CANCELLED',
                   'PENDING_PAYMENT',
                   'PARTIALLY_PAID',
                   'PAYMENT_SUBMITTED',
                   'VERIFIED',
                   'REJECTED',
-                  'CANCELLED',
                 ],
               },
               fulfillmentStatus: {
@@ -849,9 +849,9 @@ export default async () => {
               moment: {
                 required: false,
                 enum: [
-                  'banner',
                   'entrega',
                   'pago_validado',
+                  'banner',
                   'adelanto_linea_de_tiempo',
                 ],
               },
@@ -1111,12 +1111,12 @@ export default async () => {
               paymentStatus: {
                 required: true,
                 enum: [
+                  'CANCELLED',
                   'PENDING_PAYMENT',
                   'PARTIALLY_PAID',
                   'PAYMENT_SUBMITTED',
                   'VERIFIED',
                   'REJECTED',
-                  'CANCELLED',
                 ],
               },
               paymentRejectionReason: {
@@ -1128,7 +1128,7 @@ export default async () => {
                 required: true,
                 enum: ['ORDERING', 'IN_TRANSIT', 'READY', 'COMPLETED'],
               },
-              status: { required: true, enum: ['CANCELLED', 'ACTIVE'] },
+              status: { required: true, enum: ['ACTIVE', 'CANCELLED'] },
               cancellationResolution: {
                 required: true,
                 nullable: true,
@@ -1266,12 +1266,12 @@ export default async () => {
               paymentStatus: {
                 required: true,
                 enum: [
+                  'CANCELLED',
                   'PENDING_PAYMENT',
                   'PARTIALLY_PAID',
                   'PAYMENT_SUBMITTED',
                   'VERIFIED',
                   'REJECTED',
-                  'CANCELLED',
                 ],
               },
               paymentRejectionReason: {
@@ -1283,7 +1283,7 @@ export default async () => {
                 required: true,
                 enum: ['ORDERING', 'IN_TRANSIT', 'READY', 'COMPLETED'],
               },
-              status: { required: true, enum: ['CANCELLED', 'ACTIVE'] },
+              status: { required: true, enum: ['ACTIVE', 'CANCELLED'] },
               cancellationResolution: {
                 required: true,
                 nullable: true,
@@ -1468,12 +1468,12 @@ export default async () => {
               paymentStatus: {
                 required: true,
                 enum: [
+                  'CANCELLED',
                   'PENDING_PAYMENT',
                   'PARTIALLY_PAID',
                   'PAYMENT_SUBMITTED',
                   'VERIFIED',
                   'REJECTED',
-                  'CANCELLED',
                 ],
               },
               fulfillmentStatus: {
@@ -1593,12 +1593,12 @@ export default async () => {
               paymentStatus: {
                 required: true,
                 enum: [
+                  'CANCELLED',
                   'PENDING_PAYMENT',
                   'PARTIALLY_PAID',
                   'PAYMENT_SUBMITTED',
                   'VERIFIED',
                   'REJECTED',
-                  'CANCELLED',
                 ],
               },
               paymentRejectionReason: {
@@ -1610,7 +1610,7 @@ export default async () => {
                 required: true,
                 enum: ['ORDERING', 'IN_TRANSIT', 'READY', 'COMPLETED'],
               },
-              status: { required: true, enum: ['CANCELLED', 'ACTIVE'] },
+              status: { required: true, enum: ['ACTIVE', 'CANCELLED'] },
               cancellationResolution: {
                 required: true,
                 nullable: true,
@@ -1948,8 +1948,8 @@ export default async () => {
               type: {
                 required: true,
                 enum: [
-                  'PAYMENT_SUBMITTED',
                   'RECEIPT_CONFIRMED',
+                  'PAYMENT_SUBMITTED',
                   'CREATED',
                   'PAYMENT_VALIDATED',
                   'PAYMENT_REJECTED',
@@ -2031,19 +2031,19 @@ export default async () => {
               paymentStatus: {
                 required: true,
                 enum: [
+                  'CANCELLED',
                   'PENDING_PAYMENT',
                   'PARTIALLY_PAID',
                   'PAYMENT_SUBMITTED',
                   'VERIFIED',
                   'REJECTED',
-                  'CANCELLED',
                 ],
               },
               fulfillmentStatus: {
                 required: true,
                 enum: ['ORDERING', 'IN_TRANSIT', 'READY', 'COMPLETED'],
               },
-              status: { required: true, enum: ['CANCELLED', 'ACTIVE'] },
+              status: { required: true, enum: ['ACTIVE', 'CANCELLED'] },
               paymentInstructions: {
                 required: true,
                 type: () => String,
@@ -2138,9 +2138,9 @@ export default async () => {
               moment: {
                 required: false,
                 enum: [
-                  'banner',
                   'entrega',
                   'pago_validado',
+                  'banner',
                   'adelanto_linea_de_tiempo',
                 ],
               },
@@ -2928,7 +2928,7 @@ export default async () => {
               },
             },
             GlobalAccountOrderDetailResponseDto: {
-              status: { required: true, enum: ['CANCELLED', 'ACTIVE'] },
+              status: { required: true, enum: ['ACTIVE', 'CANCELLED'] },
               requiredAmount: { required: true, type: () => String },
               trackingNumber: {
                 required: true,
@@ -3185,11 +3185,11 @@ export default async () => {
               type: {
                 required: true,
                 enum: [
-                  'ORDER_CANCELLED',
                   'ASSISTED_PAYMENT_VALIDATED',
                   'ASSISTED_IN_TRANSIT',
                   'ASSISTED_READY',
                   'ASSISTED_DELIVERED',
+                  'ORDER_CANCELLED',
                   'NEW_ORDER',
                   'PAYMENT_REMINDER',
                   'ASSISTED_ORDER_LINK',
